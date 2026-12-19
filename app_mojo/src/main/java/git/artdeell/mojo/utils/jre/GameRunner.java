@@ -15,6 +15,7 @@ import git.artdeell.mojo.Tools;
 import git.artdeell.mojo.authenticator.accounts.Account;
 import git.artdeell.mojo.game.renderer.def.Renderers;
 import git.artdeell.mojo.game.renderer.impl.GLESRenderSpec;
+import me.wood.mojav.renderer.MgRenderSpec;
 import git.artdeell.mojo.instances.Instance;
 import git.artdeell.mojo.utils.DownloadUtils;
 import git.artdeell.mojo.utils.lifecycle.LifecycleAwareAlertDialog;
@@ -69,7 +70,7 @@ public class GameRunner {
      * @param gameDir current game directory
      * @return whether Angelica is installed
      */
-    private static boolean hasAngelica(File gameDir) {
+    public static boolean hasAngelica(File gameDir) {
         File modsDir = new File(gameDir, "mods");
         File[] mods = modsDir.listFiles(file -> file.isFile() && file.getName().endsWith(".jar"));
         if(mods == null) return false;
@@ -93,7 +94,7 @@ public class GameRunner {
      */
 
     private static boolean affectedByRenderDistanceIssue(JVersionList.Version version) throws ParseException {
-        if(LauncherPreferences.PREF_USE_ANGLE) return false;
+        if(LauncherPreferences.PREF_USE_ANGLE || LauncherPreferences.PREF_USE_SYSTEM_ANGLE) return false;
         GpuUtils.GLInfo info = GpuUtils.getGlInfo();
         return info.isAdreno() &&
                 info.glesMajorVersion >= 3 &&
@@ -314,6 +315,11 @@ public class GameRunner {
         Map<String, String> versionEnvMap = versionInfo.environment;
 
         // TODO: this should be decoupled from GameRunner completely
+        RenderSpec activeRenderer = gameRenderer.getCurrentRenderer();
+        if (activeRenderer instanceof MgRenderSpec) {
+            ((MgRenderSpec) activeRenderer).setCompatContext(
+                    isCompatContext(versionInfo), hasAngelica(gamedir));
+        }
         gameRenderer.setupEnvironment(activity);
         JREUtils.setGameEnvironment(activity, versionEnvMap);
         JREUtils.chdir(instance.getGameDirectory().getAbsolutePath());
