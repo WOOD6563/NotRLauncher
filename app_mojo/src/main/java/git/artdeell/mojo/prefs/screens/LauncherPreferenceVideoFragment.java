@@ -11,7 +11,6 @@ import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.SwitchPreferenceCompat;
 
-import git.artdeell.mojo.BuildConfig;
 import git.artdeell.mojo.R;
 
 import git.artdeell.mojo.contracts.OpenDocumentWithExtension;
@@ -19,7 +18,6 @@ import git.artdeell.mojo.game.renderer.RendererCache;
 import git.artdeell.mojo.game.renderer.extra.GLESProvider;
 import git.artdeell.mojo.prefs.CustomSeekBarPreference;
 import git.artdeell.mojo.prefs.LauncherPreferences;
-import git.artdeell.mojo.utils.GpuUtils;
 import git.artdeell.mojo.vulkan.DriverInstaller;
 import git.artdeell.mojo.vulkan.DriverManager;
 import git.artdeell.mojo.vulkan.driver.BuiltinDriver;
@@ -85,10 +83,8 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
             return true;
         });
         SwitchPreferenceCompat customVk = requirePreference("zinkPreferSystemDriver", SwitchPreferenceCompat.class);
-        boolean gplay = BuildConfig.BUILD_TYPE.equals("gplay");
-        boolean isAdreno = GpuUtils.getGlInfo().isAdreno();
         boolean hasSupport = DriverManager.isSupportedByDevice();
-        customVk.setVisible(hasSupport && (!gplay || isAdreno));
+        customVk.setVisible(hasSupport);
         customVk.setChecked(LauncherPreferences.PREF_ZINK_PREFER_SYSTEM_DRIVER);
 
         computeVisibility();
@@ -127,8 +123,7 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
 
         Preference preference = requirePreference("manageDrivers");
         boolean hasSupport = DriverManager.isSupportedByDevice();
-        boolean gplay = BuildConfig.BUILD_TYPE.equals("gplay");
-        if(LauncherPreferences.PREF_ZINK_PREFER_SYSTEM_DRIVER || gplay || !hasSupport){
+        if(LauncherPreferences.PREF_ZINK_PREFER_SYSTEM_DRIVER || !hasSupport){
             preference.setVisible(false);
             return;
         }

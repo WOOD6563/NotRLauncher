@@ -66,10 +66,7 @@ public class MojoApplication extends Application {
 	@Override
 	public void onCreate() {
 		ContextExecutor.setApplication(this);
-		// Disable fatal errors on gplay. This is necessary so that google can collect crash report data and send it to me
-		// (where i can find the cause and fix it)
-        //noinspection ConstantValue
-        if(!BuildConfig.BUILD_TYPE.equals("gplay")) installFatalErrorHandler();
+		installFatalErrorHandler();
 		
 		try {
 			super.onCreate();
