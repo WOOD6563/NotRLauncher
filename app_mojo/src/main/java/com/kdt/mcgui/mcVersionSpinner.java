@@ -62,6 +62,7 @@ public class mcVersionSpinner extends ExtendedTextView {
     private PopupWindow mPopupWindow = null;
     private Object mPopupAnimation;
     private int mSelectedIndex;
+    private boolean mNoInstances;
 
     private final InstanceAdapter mProfileAdapter = new InstanceAdapter(new InstanceAdapterExtra[]{
             new InstanceAdapterExtra(VERSION_SPINNER_PROFILE_CREATE,
@@ -93,6 +94,7 @@ public class mcVersionSpinner extends ExtendedTextView {
     }
 
     private void applyInstances(Instances instances) {
+        mNoInstances = instances.list.isEmpty();
         mProfileAdapter.applyInstances(instances);
         setSelection(instances.selectedIndex);
     }
@@ -126,6 +128,11 @@ public class mcVersionSpinner extends ExtendedTextView {
             final int offset = -getContext().getResources().getDimensionPixelOffset(R.dimen._4sdp);
             @Override
             public void onClick(View v) {
+                if(mNoInstances) {
+                    Object item = mProfileAdapter.getItem(mSelectedIndex);
+                    if(item instanceof InstanceAdapterExtra) performExtraAction((InstanceAdapterExtra) item);
+                    return;
+                }
                 if(mPopupWindow == null) getPopupWindow();
 
                 if(mPopupWindow.isShowing()){

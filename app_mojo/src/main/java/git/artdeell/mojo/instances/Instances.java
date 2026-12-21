@@ -88,8 +88,7 @@ public class Instances {
         int[] selectionIndex = new int[] { -1 };
         List<DisplayInstance> instances = loadInstances(DisplayInstance.class, selectionIndex);
         if(instances.isEmpty()) {
-            createFirstTimeInstance();
-            return loadDisplay();
+            return new Instances(Collections.unmodifiableList(instances), 0);
         }else if(selectionIndex[0] == -1) {
             setSelectedInstance(instances.get(0));
             selectionIndex[0] = 0;
@@ -134,16 +133,6 @@ public class Instances {
         File instanceDirectory = instance.mInstanceRoot;
         if(instanceDirectory == null) return;
         org.apache.commons.io.FileUtils.deleteDirectory(instanceDirectory);
-    }
-
-    /**
-     * Create a new instance intended for first-time launcher users.
-     */
-    private static void createFirstTimeInstance() throws IOException {
-        internalCreateInstance((instance)-> {
-            instance.sharedData = true;
-            instance.versionId = "1.12.2";
-        }, null);
     }
 
     /**
