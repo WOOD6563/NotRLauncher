@@ -15,7 +15,7 @@ import git.artdeell.mojo.Tools;
 import git.artdeell.mojo.authenticator.accounts.Account;
 import git.artdeell.mojo.game.renderer.def.Renderers;
 import git.artdeell.mojo.game.renderer.impl.GLESRenderSpec;
-import me.wood.mojav.renderer.MgRenderSpec;
+import me.wood.notr.renderer.MgRenderSpec;
 import git.artdeell.mojo.instances.Instance;
 import git.artdeell.mojo.utils.DownloadUtils;
 import git.artdeell.mojo.utils.lifecycle.LifecycleAwareAlertDialog;

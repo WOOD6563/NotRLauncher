@@ -22,8 +22,8 @@ import git.artdeell.mojo.game.renderer.impl.MesaRenderSpec;
 import git.artdeell.mojo.prefs.LauncherPreferences;
 
 import java.io.File;
-import me.wood.mojav.renderer.MgRenderSpec;
-import me.wood.mojav.renderer.NGGL4ESRenderSpec;
+import me.wood.notr.renderer.MgRenderSpec;
+import me.wood.notr.renderer.NGGL4ESRenderSpec;
 import java.util.HashMap;
 import java.util.Map;
 

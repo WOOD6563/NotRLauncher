@@ -1,4 +1,4 @@
-package me.wood.mojav.renderer;
+package me.wood.notr.renderer;
 
 import android.content.Context;
 
@@ -11,15 +11,7 @@ import git.artdeell.mojo.game.renderer.def.Renderers;
 import git.artdeell.mojo.game.renderer.impl.GLESRenderSpec;
 import git.artdeell.mojo.utils.JREUtils;
 
-public class MgRenderSpec extends GLESRenderSpec {
-    private boolean compatContext;
-    private boolean hasAngelica;
-
-    public void setCompatContext(boolean compatContext, boolean hasAngelica) {
-        this.compatContext = compatContext;
-        this.hasAngelica = hasAngelica;
-    }
-
+public class NGGL4ESRenderSpec extends GLESRenderSpec {
     @Override
     public boolean compatibleDevice(Context context) {
         return JREUtils.getDetectedVersion() >= 3
@@ -28,34 +20,32 @@ public class MgRenderSpec extends GLESRenderSpec {
 
     @Override
     public String name() {
-        return "MG-ES";
+        return "NG-GL4ES";
     }
 
     @Override
     public int displayName() {
-        return R.string.mcl_setting_renderer_mobileglues;
+        return R.string.mcl_setting_renderer_nggl4es;
     }
 
     @Override
     public void setupEnvironment(Context context, Map<String, String> envMap) {
-        envMap.put("MG_DIR_PATH", Tools.DIR_DATA + "/MobileGlues");
-        if (usesSimpleFpeWrapper()) {
-            envMap.put("SFPEW_EGL", "libmobileglues.so");
-        }
+        super.setupEnvironment(context, envMap);
+        envMap.put("LIBGL_USE_MC_COLOR", "1");
+        envMap.put("LIBGL_GL", "33");
+        envMap.put("LIBGL_ES", "3");
+        envMap.put("LIBGL_NORMALIZE", "1");
+        envMap.put("LIBGL_NOERROR", "1");
     }
 
     @Override
     public String tag() {
-        return Renderers.MOBILEGLUES_RENDERER;
+        return Renderers.NGGL4ES_RENDERER;
     }
 
     @Override
     public String library() {
-        return usesSimpleFpeWrapper() ? "libSimpleFPEWrapper.so" : "libmobileglues.so";
-    }
-
-    private boolean usesSimpleFpeWrapper() {
-        return compatContext && !hasAngelica;
+        return "libng_gl4es.so";
     }
 
     @Override
