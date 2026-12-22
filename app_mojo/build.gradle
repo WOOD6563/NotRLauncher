@@ -50,7 +50,8 @@ configurations {
 android {
     namespace 'git.artdeell.mojo'
 
-    compileSdk = 36
+    compileSdk = 37
+    compileSdkVersion "android-37.0"
 
     lintOptions {
         abortOnError false
@@ -74,7 +75,7 @@ android {
     defaultConfig {
         applicationId "me.wood.notr"
         minSdkVersion 21
-        targetSdkVersion 36
+        targetSdkVersion 37
         versionCode getDateSeconds()
         versionName getVersionName()
         multiDexEnabled false //important
@@ -133,7 +134,7 @@ android {
         }
     }
 
-    ndkVersion "29.0.14206865"
+    ndkVersion "30.0.16248370"
 
     externalNativeBuild {
         cmake {
