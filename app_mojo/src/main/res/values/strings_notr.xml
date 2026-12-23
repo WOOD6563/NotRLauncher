@@ -3,4 +3,7 @@
     <string name="preference_use_system_angle_title">System ANGLE</string>
     <string name="mcl_setting_renderer_mobileglues">MobileGlues - (1.17+ only, fast)</string>
     <string name="mcl_setting_renderer_nggl4es">Krypton Wrapper - all versions, fast</string>
+    <string name="mcl_setting_title_renderer_settings">MobileGlues Settings</string>
+    <string name="mcl_setting_subtitle_renderer_settings">MobileGlues Settings</string>
+
 </resources>

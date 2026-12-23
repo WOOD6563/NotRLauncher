@@ -12,6 +12,14 @@
             android:icon="@drawable/ic_px_image_renderer"
             app2:useSimpleSummaryProvider="true"/>
 
+        <Preference
+            android:key="renderer_settings"
+            android:title="@string/mcl_setting_title_renderer_settings"
+            android:summary="@string/mcl_setting_subtitle_renderer_settings"
+            android:icon="@drawable/ic_mg_renderer"
+            android:visible="false"
+            />
+
         <androidx.preference.SwitchPreferenceCompat
             android:defaultValue="false"
             android:key="ignoreNotch"
