@@ -8,6 +8,7 @@ import static git.artdeell.mojo.game.renderer.def.Renderers.MESA_RENDERER;
 import static git.artdeell.mojo.game.renderer.def.Renderers.MESA_RENDERER_EXT;
 import static git.artdeell.mojo.game.renderer.def.Renderers.ZINK_RENDERER;
 import static git.artdeell.mojo.game.renderer.def.Renderers.MOBILEGLUES_RENDERER;
+import static git.artdeell.mojo.game.renderer.def.Renderers.MOBILEGL_RENDERER;
 import static git.artdeell.mojo.game.renderer.def.Renderers.NGGL4ES_RENDERER;
 
 import android.content.Context;
@@ -23,6 +24,7 @@ import git.artdeell.mojo.prefs.LauncherPreferences;
 
 import java.io.File;
 import me.wood.notr.renderer.MgRenderSpec;
+import me.wood.notr.renderer.MgGlRenderSpec;
 import me.wood.notr.renderer.NGGL4ESRenderSpec;
 import java.util.HashMap;
 import java.util.Map;
@@ -80,6 +82,7 @@ public class GameRenderer {
             case MESA_RENDERER_EXT: return new MesaRenderSpec.ExtMesaRenderSpec();
             case LEGACYZINK_RENDERER: return new MesaRenderSpec.LegacyZinkRenderSpec();
             case MOBILEGLUES_RENDERER: return new MgRenderSpec();
+            case MOBILEGL_RENDERER: return new MgGlRenderSpec();
             case NGGL4ES_RENDERER: return new NGGL4ESRenderSpec();
             default:
                 Log.e(TAG, "Unknown renderer " + renderer);

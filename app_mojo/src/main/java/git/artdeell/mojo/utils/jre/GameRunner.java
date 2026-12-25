@@ -16,6 +16,7 @@ import git.artdeell.mojo.authenticator.accounts.Account;
 import git.artdeell.mojo.game.renderer.def.Renderers;
 import git.artdeell.mojo.game.renderer.impl.GLESRenderSpec;
 import me.wood.notr.renderer.MgRenderSpec;
+import me.wood.notr.renderer.MgGlRenderSpec;
 import git.artdeell.mojo.instances.Instance;
 import git.artdeell.mojo.utils.DownloadUtils;
 import git.artdeell.mojo.utils.lifecycle.LifecycleAwareAlertDialog;
@@ -318,6 +319,9 @@ public class GameRunner {
         RenderSpec activeRenderer = gameRenderer.getCurrentRenderer();
         if (activeRenderer instanceof MgRenderSpec) {
             ((MgRenderSpec) activeRenderer).setCompatContext(
+                    isCompatContext(versionInfo), hasAngelica(gamedir));
+        } else if (activeRenderer instanceof MgGlRenderSpec) {
+            ((MgGlRenderSpec) activeRenderer).setCompatContext(
                     isCompatContext(versionInfo), hasAngelica(gamedir));
         }
         gameRenderer.setupEnvironment(activity);

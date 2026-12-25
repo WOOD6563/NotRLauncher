@@ -60,6 +60,7 @@ public class LauncherPreferences {
 
     public static boolean PREF_USE_ANGLE = false;
     public static boolean PREF_USE_SYSTEM_ANGLE = false;
+    public static boolean PREF_MOBILEGL_USE_VULKAN = false;
 
     public static boolean PREF_BUTTON_ALL_CAPS = true;
     public static boolean PREF_DUMP_SHADERS = false;
@@ -113,6 +114,7 @@ public class LauncherPreferences {
         PREF_FORCE_VSYNC = DEFAULT_PREF.getBoolean("force_vsync", isDevicePowerful);
         PREF_USE_ANGLE = DEFAULT_PREF.getBoolean("use_angle", false);
         PREF_USE_SYSTEM_ANGLE = DEFAULT_PREF.getBoolean("use_system_angle", false);
+        PREF_MOBILEGL_USE_VULKAN = DEFAULT_PREF.getBoolean("mobilegl_use_vulkan", false);
         PREF_BUTTON_ALL_CAPS = DEFAULT_PREF.getBoolean("buttonAllCaps", true);
         PREF_DUMP_SHADERS = DEFAULT_PREF.getBoolean("dump_shaders", false);
         PREF_DEADZONE_SCALE = ((float) DEFAULT_PREF.getInt("gamepad_deadzone_scale", 100))/100f;

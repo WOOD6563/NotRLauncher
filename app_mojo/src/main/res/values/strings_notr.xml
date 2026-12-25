@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="preference_use_system_angle_title">System ANGLE</string>
-    <string name="mcl_setting_renderer_mobileglues">MobileGlues - (1.17+ only, fast)</string>
-    <string name="mcl_setting_renderer_nggl4es">Krypton Wrapper - all versions, fast</string>
+    <string name="mcl_setting_renderer_mobileglues">MobileGlues all versions, fast</string>
+    <string name="mcl_setting_renderer_mobilegl">MobileGL - all versions, fast</string>
+    <string name="mcl_setting_renderer_mobilegl_vulkan_title">Use Vulkan backend for MobileGL</string>
+    <string name="mcl_setting_renderer_mobilegl_vulkan_summary">Uses MobileGL DirectVulkan</string>
+    <string name="mcl_setting_renderer_nggl4es">Krypton Wrapper - all versions, fast
+    </string>
 </resources>
