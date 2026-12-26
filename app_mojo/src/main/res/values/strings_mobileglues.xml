@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_negative">Cancel</string>
+    <string name="md_backend_basevertex" translatable="false">BaseVertex</string>
+    <string name="md_backend_compute">Compute shader</string>
+    <string name="md_backend_indirect" translatable="false">Indirect</string>
+    <string name="md_backend_multiarrays" translatable="false">MultiArrays</string>
+    <string name="md_backend_multibasevertex" translatable="false">MultiBaseVertex</string>
+    <string name="md_backend_multiindirect" translatable="false">MultiIndirect</string>
+    <string name="md_backend_unroll">Draw one by one</string>
+    <string name="md_exception_off">Follows the global order</string>
+    <string name="md_exception_on">Independent order</string>
+    <string name="md_exceptions_group">Per-function exceptions</string>
+    <string name="md_item_native">Native / Native EXT</string>
+    <string name="md_item_native_desc">Matches the same-shaped GLES core or extension function, when one exists</string>
+    <string name="md_order_drag_handle">Drag to reorder</string>
+    <string name="md_order_hint">Higher means preferred; a strategy that fails at runtime degrades along the same order.</string>
+    <string name="md_reset_default">Restore default</string>
+    <string name="md_summary_default">Default order</string>
+    <string name="md_summary_exception_count">%1$d exception(s)</string>
+    <string name="md_summary_global_custom">Custom global order</string>
+    <string name="md_summary_global_default">Default global order</string>
+    <string name="mg_reset_config">Replace unreadable config with defaults</string>
+    <string name="mg_warning_gl_version">Changing the target OpenGL version can cause crashes or rendering errors. Continue?</string>
+    <string name="nav_settings">Settings</string>
+    <string name="option_angle">Use ANGLE as OpenGL ES driver</string>
+    <string name="option_angle_clear_workaround">ANGLE Depth Clear Workaround</string>
+    <string name="option_angle_clear_workaround_disable">Disable</string>
+    <string name="option_angle_clear_workaround_enable_1">Enable workaround #1</string>
+    <string name="option_angle_disable">Disable</string>
+    <string name="option_angle_disable_if_possible">Prefer Disabled</string>
+    <string name="option_angle_enable">Enable</string>
+    <string name="option_angle_enable_if_possible">Prefer Enabled</string>
+    <string name="option_custom_gl_version">Custom target OpenGL Version</string>
+    <string name="option_custom_gl_version_default">Disable</string>
+    <string name="option_enable_fsr1">(Experimental) Enable built-in FSR1</string>
+    <string name="option_ext_cs">Enable Incomplete \'ARB_compute_shader\' Extension</string>
+    <string name="option_ext_direct_state_access">Enable Advanced \'direct_state_access\' Extension</string>
+    <string name="option_ext_timer_query">Disable Recommended \'timer_query\' Extension</string>
+    <string name="option_glsl_cache">Max GLSL Cache Size</string>
+    <string name="option_glsl_cache_delete">Delete cached shaders (%1$s)</string>
+    <string name="option_glsl_cache_off">Off</string>
+    <string name="option_glsl_cache_value" translatable="false">%1$d MiB</string>
+    <string name="option_multidraw">MultiDraw strategy order</string>
+    <string name="option_no_error">OpenGL Error Setting</string>
+    <string name="option_no_error_auto">Auto</string>
+    <string name="option_no_error_disable_pri">Ignore shader/program error</string>
+    <string name="option_no_error_disable_sec">Ignore shader/program/framebuffer error</string>
+    <string name="option_no_error_enable">Do not ignore</string>
+    <string name="settings_group_advanced">Advanced</string>
+    <string name="settings_group_cache">Shader cache</string>
+    <string name="settings_group_ext">Extensions</string>
+    <string name="settings_group_render">Rendering</string>
+    <string name="warning_enabling_angle_clear_workaround">Enabling the ANGLE Depth Clear Workaround fixes the issue of the handheld items being obscured in vanilla Minecraft 1.21.5+, but may cause performance degradation. Are you sure you want to continue?</string>
+    <string name="warning_ext_cs_enable">Enabling the incomplete ARB_compute_shader extension may cause issues with some shaders and mods. Are you sure you want to continue?</string>
+    <string name="warning_fsr1_enable">Enabling the built-in FSR1 may cause image corruption on some drivers.\nIf your device is equipped with an Adreno GPU, please enable ANGLE to ensure correct rendering.\nIt is known that enabling this feature together with ANGLE can cause performance degradation, so please enable with caution.</string>
+</resources>

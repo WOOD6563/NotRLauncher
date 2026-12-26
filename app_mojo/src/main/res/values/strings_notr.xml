@@ -7,4 +7,6 @@
     <string name="mcl_setting_renderer_mobilegl_vulkan_summary">Uses MobileGL DirectVulkan</string>
     <string name="mcl_setting_renderer_nggl4es">Krypton Wrapper - all versions, fast
     </string>
+    <string name="mcl_setting_title_renderer_settings">MobileGlues Settings</string>
+    <string name="mcl_setting_subtitle_renderer_settings">MobileGlues Settings</string>
 </resources>

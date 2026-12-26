@@ -13,6 +13,8 @@ import androidx.preference.Preference;
 import androidx.preference.SwitchPreferenceCompat;
 
 import git.artdeell.mojo.R;
+import git.artdeell.mojo.Tools;
+import me.wood.notr.mobileglues.MobileGluesSettingsFragment;
 
 import git.artdeell.mojo.contracts.OpenDocumentWithExtension;
 import git.artdeell.mojo.game.renderer.RendererCache;
@@ -98,6 +100,11 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
         customVk.setVisible(hasSupport);
         customVk.setChecked(LauncherPreferences.PREF_ZINK_PREFER_SYSTEM_DRIVER);
 
+        requirePreference("renderer_settings").setOnPreferenceClickListener(pref -> {
+            Tools.swapFragment(requireActivity(), MobileGluesSettingsFragment.class, null, null);
+            return true;
+        });
+
         computeVisibility();
     }
 
@@ -120,6 +127,9 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
         requirePreference("force_vsync", SwitchPreferenceCompat.class)
                 .setVisible(LauncherPreferences.PREF_USE_ALTERNATE_SURFACE);
         updateDriversPref();
+        String currentRenderer = LauncherPreferences.DEFAULT_PREF.getString("renderer", "opengles2");
+        boolean isMobileGluesRenderer = ("opengles_mobileglues".equals(currentRenderer));
+        requirePreference("renderer_settings", Preference.class).setVisible(isMobileGluesRenderer);
     }
 
     private void openDriverDialog(){
