@@ -49,6 +49,7 @@ public class Account {
             Bitmap skinFace = new SkinHeadRenderer().render(100, skinBitmap);
             skinBitmap.recycle();
             if(skinFace == null) return;
+            FileUtils.ensureParentDirectory(skinFile);
             try(FileOutputStream fileOutputStream = new FileOutputStream(skinFile)) {
                 skinFace.compress(Bitmap.CompressFormat.WEBP, 90, fileOutputStream);
             }
@@ -98,7 +99,14 @@ public class Account {
         return mFaceCache;
     }
 
+    public void deleteSkinFace() {
+        File skinFaceFile = getSkinFaceFile();
+        if(skinFaceFile.exists()) {
+            skinFaceFile.delete();
+        }
+    }
+
     private File getSkinFaceFile() {
-        return new File(Tools.DIR_CACHE,  "skin-face-" + profileId +"-"+authType.name() + ".webp");
+        return new File(new File(Tools.DIR_DATA, "Skin-face"), "skin-face-" + profileId + "-" + authType.name() + ".webp");
     }
 }

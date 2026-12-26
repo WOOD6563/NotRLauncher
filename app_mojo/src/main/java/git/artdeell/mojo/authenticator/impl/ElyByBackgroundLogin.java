@@ -70,6 +70,15 @@ public class ElyByBackgroundLogin implements BackgroundLogin {
     @Override
     public void createAccount(@NonNull LoginListener loginListener, String code) {
         acquireAccountDetails(loginListener, ()->{
+            for(Account existingAccount : Accounts.load().accounts) {
+                if(existingAccount.authType == AuthType.ELY_BY
+                        && existingAccount.profileId.equals(mAccountInfo.uuid)) {
+                    fillAccount(existingAccount);
+                    existingAccount.save();
+                    Tools.runOnUiThread(() -> loginListener.onLoginDone(existingAccount));
+                    return null;
+                }
+            }
             Account account = Accounts.create(this::fillAccount);
             Tools.runOnUiThread(() -> loginListener.onLoginDone(account));
             return null;
